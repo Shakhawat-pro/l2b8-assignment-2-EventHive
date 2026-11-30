@@ -1,8 +1,14 @@
 import app from "./app.js";
-import "dotenv/config";
+import { env } from "./config/env";
+import { initDb } from './config/db';
 
-const PORT = process.env.PORT || 5000;
+const PORT = env.PORT;
 
-app.listen(PORT, () => {
-console.log(`Server is running on port ${PORT}`);
-});
+const main = async () => {
+  initDb();
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+};
+
+main();
