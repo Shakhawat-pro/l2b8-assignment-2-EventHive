@@ -1,14 +1,18 @@
-import app from "./app.js";
+import app from "./app";
 import { env } from "./config/env";
-import { initDb } from './config/db';
-
-const PORT = env.PORT;
+import { initDb } from "./config/db";
 
 const main = async () => {
-  initDb();
-  app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-  });
+  try {
+    await initDb();
+
+    app.listen(env.PORT, () => {
+      console.log(`Server is running on port ${env.PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  }
 };
 
 main();

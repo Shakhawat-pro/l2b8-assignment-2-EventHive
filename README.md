@@ -4,8 +4,8 @@ EventHive is a modular backend for community events and ticket reservations. It 
 
 ## Project links
 
-- **Live API URL:** TODO 
-- **Interview video:** TODO
+- **Live API URL:** https://assigment-2-eventhive.vercel.app/ 
+- **Interview video:** https://drive.google.com/file/d/1-2ztjZ6XchgF-pAbk_jhzDSnCTFWaRxs/view?usp=sharing
 
 ## Technology
 
@@ -271,8 +271,3 @@ Success data is the updated booking object, including `id`, `event_id`, `attende
 
 Errors: `400` invalid ID or event has started; `401` missing or invalid token; `403` booking belongs to another user; `404` booking not found; `409` booking already cancelled.
 
-## Interview video
-
-Answer any two interview questions from the assignment. Speak naturally and use examples you understand from this project; do not read a prepared script verbatim. Practice notes are in [`interview_speech_drafts.md`](./interview_speech_drafts.md).
-
-**Public video URL:** TODO — replace this with the Google Drive or unlisted YouTube link before submission.
