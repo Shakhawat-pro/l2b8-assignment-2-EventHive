@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const MAX_PRICE = 99999999.99; // NUMERIC(10, 2)
+const MAX_PRICE = 99999999.99; 
 
 const requiredText = (field: string, max = 255) => z
   .string({ error: `${field} is required and must be a string` })
@@ -14,7 +14,6 @@ const dateField = z
   .refine((v) => v.length > 0 && !Number.isNaN(Date.parse(v)), "date must be a valid date")
   .transform((v) => new Date(v).toISOString());
 
-// Allow numbers or numeric strings like "1500.00"
 const toNumber = (v: unknown) =>
   typeof v === "string" && /^\s*-?\d+(\.\d+)?\s*$/.test(v) ? Number(v) : v;
 
