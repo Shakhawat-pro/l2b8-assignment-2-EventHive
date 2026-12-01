@@ -1,4 +1,5 @@
 import { env } from "../../config/env";
+import { AppError } from "../../utils/AppError";
 import type { JwtUserPayload, UserRow } from "./auth.interface";
 import { authRepository } from "./auth.repository";
 import bcrypt from "bcrypt";
@@ -11,7 +12,7 @@ const signupIntoDB = async (payload: UserRow) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const newUser = await authRepository.create({ name, email, password: hashedPassword, role, });
     if (!newUser) {
-        throw new Error("User with this email already exists");
+        throw new AppError(409, "Email is already registered");
     }
     return newUser;
 };
@@ -20,7 +21,7 @@ const loginIntoDB = async (inputs: UserRow) => {
     const user = await authRepository.findByEmail(inputs.email);
     const validPassword = user ? await bcrypt.compare(inputs.password, user.password) : false;
     if (!user || !validPassword) {
-        throw new Error("Invalid email or password");
+        throw new AppError(401, "Invalid email or password");
     }
 
     const payload: JwtUserPayload = { id: user.id, role: user.role };
